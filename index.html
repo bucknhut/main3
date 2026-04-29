@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>성민안경 | VISION UNLEASHED</title>
+    
+    <!-- 구글 폰트 로드: Black Han Sans (압도적인 한글 디스플레이용), Inter (영문/본문용 헬베티카 대체) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome 아이콘 로드 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS 로드 및 Nike Podium CDS 환경 설정 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nike: {
+                            black: '#111111',       /* Primary Text & Buttons */
+                            white: '#FFFFFF',       /* Canvas */
+                            light: '#F5F5F5',       /* Secondary Bg, Inputs */
+                            hover: '#E5E5E5',       /* Hover states */
+                            secondary: '#707072',   /* Secondary Text */
+                            border: '#CACACB',      /* Borders */
+                            red: '#D30005'          /* Error/Sale badges */
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Black Han Sans"', 'sans-serif'], /* 디스플레이(Hero) 폰트 */
+                        body: ['Inter', 'Helvetica', 'Arial', 'sans-serif'], /* 본문 폰트 */
+                    },
+                    lineHeight: {
+                        'tightest': '0.90',
+                    },
+                    spacing: {
+                        'xs': '4px',
+                        'sm': '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        '2xl': '32px',
+                        '3xl': '48px',
+                        '4xl': '80px',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 페이드인 애니메이션 (탭 전환) */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 활성화된 탭 스타일 (블랙 보더) */
+        .tab-active {
+            border-bottom-width: 2px;
+            border-color: #111111;
+            color: #111111;
+            font-weight: 500;
+        }
+        
+        /* 비활성화된 탭 스타일 */
+        .tab-inactive {
+            color: #707072;
+            border-bottom-width: 2px;
+            border-color: transparent;
+        }
+
+        /* 그림자 완벽 제거 (Flat Elevation) */
+        * {
+            box-shadow: none !important;
+        }
+    </style>
+</head>
+<body class="font-body text-nike-black antialiased bg-nike-white">
+
+    <!-- Promotional Banner -->
+    <div class="bg-nike-black text-nike-white text-xs font-medium py-2 px-4 text-center tracking-wide z-50 relative">
+        회원 가입 시 전 상품 무료 배송 및 프리미엄 피팅 서비스 제공
+    </div>
+
+    <!-- 1. Header (헤더) -->
+    <header id="header" class="sticky top-0 w-full z-40 bg-nike-white border-b border-nike-border transition-colors">
+        <div class="max-w-[1440px] mx-auto px-4 lg:px-12">
+            <div class="flex justify-between items-center h-[60px]">
+                <!-- 로고 -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-2xl font-display uppercase tracking-tighter text-nike-black">성민안경</a>
+                </div>
+                
+                <!-- PC 네비게이션 -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-nike-black font-medium hover:text-nike-secondary transition-colors">About</a>
+                    <a href="#products" class="text-nike-black font-medium hover:text-nike-secondary transition-colors">Products</a>
+                    <a href="#services" class="text-nike-black font-medium hover:text-nike-secondary transition-colors">Services</a>
+                </nav>
+
+                <!-- 우측 유틸리티 & 모바일 메뉴 버튼 -->
+                <div class="flex items-center space-x-4">
+                    <a href="#booking" class="hidden md:inline-block bg-nike-black text-nike-white text-sm font-medium px-5 py-2 rounded-full hover:bg-nike-secondary transition-colors">
+                        예약하기
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden text-nike-black hover:text-nike-secondary focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 모바일 네비게이션 패널 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-nike-white border-t border-nike-border absolute w-full">
+            <div class="px-4 pt-2 pb-4 space-y-2">
+                <a href="#about" class="block py-2 text-base font-medium text-nike-black">About</a>
+                <a href="#products" class="block py-2 text-base font-medium text-nike-black">Products</a>
+                <a href="#services" class="block py-2 text-base font-medium text-nike-black">Services</a>
+                <a href="#booking" class="block py-2 text-base font-medium text-nike-black">Booking</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section (메인) - Full Bleed, No Border Radius -->
+    <section class="relative h-[calc(100vh-60px)] w-full flex items-end pb-24 lg:pb-32 justify-start overflow-hidden">
+        <!-- 배경 이미지 및 어두운 오버레이 -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1611222777277-61319d63ca94?q=80&w=1174&auto=format&fit=crop" alt="안경을 착용한 모델" class="w-full h-full object-cover rounded-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-nike-black/80 to-transparent"></div>
+        </div>
+        
+        <!-- 콘텐츠 (좌측 하단 정렬, 타이포그래피 강조) -->
+        <div class="relative z-10 px-4 lg:px-12 w-full max-w-[1440px] mx-auto">
+            <p class="text-nike-white font-medium text-sm md:text-base tracking-widest uppercase mb-4">Sungmin Optics CDS</p>
+            <h1 class="text-6xl md:text-[96px] lg:text-[120px] font-display text-nike-white uppercase leading-tightest mb-8 tracking-tighter">
+                선명함을<br />지배하라
+            </h1>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="#products" class="inline-flex justify-center items-center bg-nike-white text-nike-black font-medium px-8 py-3 rounded-full text-base hover:bg-nike-border transition-colors">
+                    컬렉션 보기
+                </a>
+                <a href="#booking" class="inline-flex justify-center items-center bg-transparent border-[1.5px] border-nike-white text-nike-white font-medium px-8 py-3 rounded-full text-base hover:border-nike-secondary hover:text-nike-border transition-colors">
+                    방문 예약
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. About Us -> The Advantage -->
+    <section id="about" class="py-4xl bg-nike-white">
+        <div class="max-w-[1440px] mx-auto px-4 lg:px-12">
+            <h2 class="text-3xl font-medium text-nike-black mb-2xl">THE ADVANTAGE</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-xl border-t border-nike-border pt-xl">
+                <!-- 항목 1 -->
+                <div class="rounded-none">
+                    <div class="text-nike-black mb-4">
+                        <i class="fa-solid fa-user-tie text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-medium mb-2 text-nike-black uppercase">Expertise</h3>
+                    <p class="text-nike-secondary text-base leading-relaxed">
+                        15년 경력의 국가면허 소지 안경사가 직접 1:1 심층 상담을 진행합니다. 타협 없는 전문성을 경험하십시오.
+                    </p>
+                </div>
+                <!-- 항목 2 -->
+                <div class="rounded-none">
+                    <div class="text-nike-black mb-4">
+                        <i class="fa-solid fa-microscope text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-medium mb-2 text-nike-black uppercase">Precision</h3>
+                    <p class="text-nike-secondary text-base leading-relaxed">
+                        오차를 허용하지 않는 3D 검안 기기 도입. 가장 정확한 데이터로 완벽한 시야를 설계합니다.
+                    </p>
+                </div>
+                <!-- 항목 3 -->
+                <div class="rounded-none">
+                    <div class="text-nike-black mb-4">
+                        <i class="fa-solid fa-tags text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-medium mb-2 text-nike-black uppercase">Integrity</h3>
+                    <p class="text-nike-secondary text-base leading-relaxed">
+                        모든 제품에 거품을 뺀 가격 정찰제 적용. 디자인과 성능의 가치를 투명하게 제공합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Products (제품 갤러리 - 타이트한 그리드, 그림자 없음, 둥근 모서리 없음) -->
+    <section id="products" class="py-4xl bg-nike-white">
+        <div class="max-w-[1440px] mx-auto px-4 lg:px-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-xl">
+                <h2 class="text-3xl font-medium text-nike-black mb-6 md:mb-0">NEW & FEATURED</h2>
+                
+                <!-- 탭 메뉴 (블랙 텍스트, 간결한 라인) -->
+                <div class="flex space-x-6 border-b border-nike-border w-full md:w-auto">
+                    <button class="tab-btn tab-active pb-2 text-base transition-colors" data-target="tab-frames">Frames</button>
+                    <button class="tab-btn tab-inactive pb-2 text-base transition-colors" data-target="tab-sunglasses">Sunglasses</button>
+                    <button class="tab-btn tab-inactive pb-2 text-base transition-colors" data-target="tab-lenses">Lenses</button>
+                </div>
+            </div>
+
+            <!-- 탭 콘텐츠 영역 -->
+            <div class="relative min-h-[400px]">
+                <!-- 안경테 갤러리 (Gap을 12px로 타이트하게 설정) -->
+                <div id="tab-frames" class="tab-content grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md fade-in">
+                    <div class="group cursor-pointer">
+                        <div class="bg-nike-light w-full aspect-[4/5] mb-4 overflow-hidden rounded-none">
+                            <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80" alt="안경테 1" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 rounded-none">
+                        </div>
+                        <h4 class="text-base font-medium text-nike-black">Signature Titanium Frame</h4>
+                        <p class="text-sm text-nike-secondary mt-1">Silver / Black</p>
+                        <p class="text-sm font-medium text-nike-black mt-2">₩185,000</p>
+                    </div>
+                    <div class="group cursor-pointer">
+                        <div class="bg-nike-light w-full aspect-[4/5] mb-4 overflow-hidden rounded-none">
+                            <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=800&q=80" alt="안경테 2" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 rounded-none">
+                        </div>
+                        <h4 class="text-base font-medium text-nike-black">Classic Acetate Bold</h4>
+                        <p class="text-sm text-nike-secondary mt-1">Tortoise Shell</p>
+                        <p class="text-sm font-medium text-nike-black mt-2">₩160,000</p>
+                    </div>
+                    <div class="group cursor-pointer hidden lg:block">
+                        <div class="bg-nike-light w-full aspect-[4/5] mb-4 overflow-hidden rounded-none">
+                            <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=800&q=80" alt="안경테 3" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 rounded-none">
+                        </div>
+                        <h4 class="text-base font-medium text-nike-black">Minimalist Wire Frame</h4>
+                        <p class="text-sm text-nike-secondary mt-1">Matte Black</p>
+                        <p class="text-sm font-medium text-nike-black mt-2">₩145,000</p>
+                    </div>
+                </div>
+                
+                <!-- 선글라스 갤러리 -->
+                <div id="tab-sunglasses" class="tab-content hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+                    <div class="group cursor-pointer">
+                        <div class="bg-nike-light w-full aspect-[4/5] mb-4 overflow-hidden rounded-none">
+                            <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=800&q=80" alt="선글라스 2" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 rounded-none">
+                        </div>
+                        <h4 class="text-base font-medium text-nike-black">Sport Performance Shield</h4>
+                        <p class="text-sm text-nike-secondary mt-1">Polarized Lens</p>
+                    </div>
+                    <div class="group cursor-pointer">
+                        <div class="bg-nike-light w-full aspect-[4/5] mb-4 overflow-hidden rounded-none">
+                            <img src="https://images.unsplash.com/photo-1509695507497-903c140c43b0?auto=format&fit=crop&w=800&q=80" alt="선글라스 3" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 rounded-none">
+                        </div>
+                        <h4 class="text-base font-medium text-nike-black">Retro Square Tint</h4>
+                        <p class="text-sm text-nike-secondary mt-1">UV400 Protection</p>
+                    </div>
+                </div>
+                
+                <!-- 렌즈 갤러리 -->
+                <div id="tab-lenses" class="tab-content hidden grid grid-cols-1 md:grid-cols-2 gap-md">
+                    <div class="bg-nike-light p-8 rounded-none border border-nike-border flex flex-col justify-between aspect-[4/3]">
+                        <div>
+                            <h4 class="font-display text-3xl uppercase mb-2 text-nike-black">Blue Light<br>Protection</h4>
+                            <p class="text-base text-nike-secondary max-w-sm">디지털 기기 사용이 잦은 현대인을 위한 눈 피로 완화 솔루션. 유해 블루라이트를 효과적으로 차단합니다.</p>
+                        </div>
+                        <div class="mt-8 text-right">
+                            <span class="inline-block bg-nike-black text-nike-white text-xs font-medium px-3 py-1 rounded-full uppercase">Tech</span>
+                        </div>
+                    </div>
+                    <div class="bg-nike-light p-8 rounded-none border border-nike-border flex flex-col justify-between aspect-[4/3]">
+                        <div>
+                            <h4 class="font-display text-3xl uppercase mb-2 text-nike-black">Progressive<br>Multifocal</h4>
+                            <p class="text-base text-nike-secondary max-w-sm">가까운 곳과 먼 곳을 모두 선명하게. 개인의 시습관을 반영한 최신 설계 다초점 렌즈.</p>
+                        </div>
+                        <div class="mt-8 text-right">
+                            <span class="inline-block bg-nike-black text-nike-white text-xs font-medium px-3 py-1 rounded-full uppercase">Custom</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Services (인포그래픽 스타일) -->
+    <section id="services" class="py-4xl bg-nike-light">
+        <div class="max-w-[1440px] mx-auto px-4 lg:px-12">
+            <h2 class="text-3xl font-medium text-nike-black mb-2xl">THE PROCESS</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-x-8 gap-y-12">
+                <!-- 스텝 1 -->
+                <div class="border-t-2 border-nike-black pt-4">
+                    <span class="text-nike-secondary font-medium text-sm mb-2 block">STEP 01</span>
+                    <h4 class="font-medium text-xl text-nike-black mb-2">시력 검사</h4>
+                    <p class="text-nike-secondary text-sm">정밀 기기를 활용한 굴절 검사 및 양안 개방 검사 진행</p>
+                </div>
+                <!-- 스텝 2 -->
+                <div class="border-t-2 border-nike-border pt-4">
+                    <span class="text-nike-secondary font-medium text-sm mb-2 block">STEP 02</span>
+                    <h4 class="font-medium text-xl text-nike-black mb-2">라이프스타일 분석</h4>
+                    <p class="text-nike-secondary text-sm">근거리 작업량 및 외부 활동 빈도에 따른 시습관 파악</p>
+                </div>
+                <!-- 스텝 3 -->
+                <div class="border-t-2 border-nike-border pt-4">
+                    <span class="text-nike-secondary font-medium text-sm mb-2 block">STEP 03</span>
+                    <h4 class="font-medium text-xl text-nike-black mb-2">맞춤 설계</h4>
+                    <p class="text-nike-secondary text-sm">최적의 렌즈 사양 및 프레임 매칭 제안</p>
+                </div>
+                <!-- 스텝 4 -->
+                <div class="border-t-2 border-nike-border pt-4">
+                    <span class="text-nike-secondary font-medium text-sm mb-2 block">STEP 04</span>
+                    <h4 class="font-medium text-xl text-nike-black mb-2">정밀 피팅</h4>
+                    <p class="text-nike-secondary text-sm">얼굴형, 귀 높이, 코 모양을 고려한 인체공학적 조정</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Booking & Location -->
+    <section id="booking" class="py-4xl bg-nike-white border-t border-nike-border">
+        <div class="max-w-[1440px] mx-auto px-4 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3xl">
+                <!-- 좌측: 예약 폼 -->
+                <div>
+                    <h2 class="text-3xl font-medium text-nike-black mb-8 uppercase">Visit Us</h2>
+                    
+                    <form id="booking-form" class="space-y-6 max-w-lg">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-nike-black mb-2">이름</label>
+                            <!-- Input은 Background Light, 8px radius -->
+                            <input type="text" id="name" required class="w-full px-4 py-3 bg-nike-light border border-nike-border rounded-lg focus:border-nike-black focus:ring-1 focus:ring-nike-black outline-none transition-colors" placeholder="홍길동">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-nike-black mb-2">연락처</label>
+                            <input type="tel" id="phone" required class="w-full px-4 py-3 bg-nike-light border border-nike-border rounded-lg focus:border-nike-black focus:ring-1 focus:ring-nike-black outline-none transition-colors" placeholder="010-0000-0000">
+                        </div>
+                        <div>
+                            <label for="date" class="block text-sm font-medium text-nike-black mb-2">방문 일자</label>
+                            <input type="date" id="date" required class="w-full px-4 py-3 bg-nike-light border border-nike-border rounded-lg focus:border-nike-black focus:ring-1 focus:ring-nike-black outline-none transition-colors">
+                        </div>
+                        <!-- 버튼은 Pill shape (30px radius) -->
+                        <button type="submit" class="w-full bg-nike-black text-nike-white font-medium py-4 px-6 rounded-full hover:bg-nike-secondary transition-colors mt-4 uppercase tracking-wider">
+                            예약 확정
+                        </button>
+                    </form>
+
+                    <div class="mt-12 pt-8 border-t border-nike-border">
+                        <div class="flex items-center justify-between max-w-lg mb-4">
+                            <span class="text-sm text-nike-secondary font-medium uppercase">Contact</span>
+                            <span class="text-base font-medium text-nike-black">02-362-4680</span>
+                        </div>
+                        <div class="flex items-center justify-between max-w-lg">
+                            <span class="text-sm text-nike-secondary font-medium uppercase">Hours</span>
+                            <span class="text-base font-medium text-nike-black">평일 09:00 - 19:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 우측: 구글맵 (모서리 각짐) -->
+                <div class="h-[500px] bg-nike-light overflow-hidden rounded-none border border-nike-border">
+                    <iframe 
+                        src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EB%94%94%EC%A7%80%ED%84%B8%EB%A1%9C%20243&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="성민안경 오시는 길">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Footer -->
+    <footer class="bg-nike-black py-12 border-t border-nike-secondary/30">
+        <div class="max-w-[1440px] mx-auto px-4 lg:px-12 flex flex-col md:flex-row justify-between items-center">
+            <h2 class="text-nike-white text-xl font-display uppercase tracking-tighter mb-4 md:mb-0">성민안경</h2>
+            <div class="text-center md:text-right">
+                <p class="text-nike-secondary text-sm mb-1">서울시 구로구 디지털로 243</p>
+                <p class="text-nike-secondary text-xs">
+                    &copy; 2026 SUNGMIN OPTICS. ALL RIGHTS RESERVED.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. 모바일 메뉴 토글
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 2. 탭 UI
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabBtns.forEach(b => {
+                        b.classList.remove('tab-active');
+                        b.classList.add('tab-inactive');
+                    });
+                    btn.classList.remove('tab-inactive');
+                    btn.classList.add('tab-active');
+
+                    tabContents.forEach(content => {
+                        content.classList.add('hidden');
+                        content.classList.remove('fade-in');
+                    });
+
+                    const targetId = btn.getAttribute('data-target');
+                    const targetContent = document.getElementById(targetId);
+                    targetContent.classList.remove('hidden');
+                    void targetContent.offsetWidth;
+                    targetContent.classList.add('fade-in');
+                });
+            });
+
+            // 3. 예약 폼
+            const bookingForm = document.getElementById('booking-form');
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name').value;
+                alert(`[예약 접수] ${name}님의 일정이 등록되었습니다.`);
+                bookingForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
